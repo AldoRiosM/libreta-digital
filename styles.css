@@ -1,0 +1,206 @@
+body {
+  background: #101015;
+  margin: 0;
+  font-family: 'Indie Flower', cursive;
+  min-height: 100vh;
+}
+
+.libreta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 98vh;
+  position: relative;
+}
+
+.pagina {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%,0) scale(0.98);
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.5s, transform 0.5s;
+  pointer-events: none;
+  width: 420px;
+  max-width: 98vw;
+  min-height: 570px;
+  height: 570px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagina.active {
+  opacity: 1;
+  z-index: 2;
+  transform: translate(-50%,0) scale(1);
+  pointer-events: auto;
+}
+
+.hoja {
+  background: #fff;
+  border-radius: 20px;
+  border: 2px solid #e6e6e6;
+  box-shadow: 0 8px 32px #0003, 0 0 0 3px #d0e0f8;
+  width: 100%;
+  height: 570px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #fff 0px,
+    #fff 34px,
+    #add8ff 35px,
+    #fff 36px
+  );
+}
+
+.texto-hoja {
+  position: relative;
+  width: 100%;
+  padding: 32px 32px 24px 42px;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.versiculo-centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+}
+
+.titulo-rojo {
+  color: #e51c23;
+  font-size: 2em;
+  font-family: 'Indie Flower', cursive;
+  font-weight: bold;
+  margin-bottom: 14px;
+  letter-spacing: 0.03em;
+  text-shadow: 0px 1px 1px #e3f3ff;
+}
+
+.mensaje-principal {
+  font-size: 1.17em;
+  color: #171718;
+  font-family: 'Indie Flower', cursive;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-shadow: 0px 1px 0px #99b4e2;
+  max-width: 95%;
+  margin: 0 auto;
+  margin-top: 12px;
+  margin-bottom: 0;
+  line-height: 1.35;
+  background: transparent;
+}
+
+.codigo-titulo {
+  font-size: 1.18em;
+  margin-bottom: 0.5em;
+  color: #279af1;
+  font-weight: bold;
+  text-shadow: 0px 1px 0px #e3f3ff;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.code-editor {
+  background: #181820;
+  border-radius: 10px;
+  border: 1.5px solid #393957;
+  box-shadow: 0 2px 12px #0004;
+  padding: 18px 10px 14px 18px;
+  margin-bottom: 0.5em;
+  margin-top: 0.5em;
+  font-family: 'Fira Code', monospace;
+  font-size: 1.08em;
+  overflow-x: auto;
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.code-editor pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #e6e6ff;
+  font-family: 'Fira Code', monospace;
+  font-size: 1em;
+  line-height: 1.45;
+  letter-spacing: 0.012em;
+  text-align: left;
+}
+
+/* Simple resaltado de sintaxis */
+.code-editor .keyword  { color: #7fbfff; font-weight: 500; }
+.code-editor .bool     { color: #ffe96f; }
+.code-editor .string   { color: #e5bfff; }
+.code-editor .var      { color: #7fffc2; }
+.code-editor .func     { color: #ffae7f; }
+
+.nav-btn {
+  background: #fff;
+  color: #279af1;
+  font-family: 'Indie Flower', cursive;
+  font-size: 1.3em;
+  border-radius: 50%;
+  border: 2px solid #add8ff;
+  box-shadow: 0 2px 10px #0001;
+  width: 40px;
+  height: 40px;
+  position: absolute;
+  bottom: 22px;
+  right: 30px;
+  cursor: pointer;
+  opacity: 0.91;
+  transition: background 0.2s, color 0.2s;
+  z-index: 5;
+  outline: none;
+  display: block;
+}
+.nav-btn.prev {
+  left: 30px;
+  right: auto;
+}
+.nav-btn:active {
+  background: #e3f3ff;
+  color: #2176c7;
+}
+
+@media (max-width: 700px) {
+  .pagina, .hoja {
+    width: 99vw;
+    min-width: 0;
+    max-width: 100vw;
+    height: 90vw;
+    min-height: 67vw;
+    max-height: 140vw;
+  }
+  .texto-hoja {
+    padding: 14px 4vw 24px 9vw;
+    font-size: 0.95em;
+  }
+  .code-editor {
+    padding: 10px 3vw 8px 4vw;
+    font-size: 0.98em;
+  }
+  .nav-btn {
+    width: 34px;
+    height: 34px;
+    right: 12px;
+    bottom: 10px;
+    font-size: 1.05em;
+  }
+  .nav-btn.prev {
+    left: 12px;
+  }
+}

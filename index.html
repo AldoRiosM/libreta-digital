@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Libreta Digital - Para Ti Mi Hermosa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="libreta">
+    <!-- Página 1: Mensaje principal -->
+    <div class="pagina active" id="pagina-1">
+      <div class="hoja">
+        <div class="texto-hoja versiculo-centro">
+          <h1 class="titulo-rojo">Para ti mi hermosa</h1>
+          <p class="mensaje-principal">
+            <em>
+              Aunque apenas llevamos poco conociéndonos, siento que eres alguien especial. Me gusta mucho hablar contigo y lo que busco es algo bonito y sincero. Quiero que vayamos construyendo esto poco a poco, disfrutando el camino, pero con la certeza de que lo que siento es real.<br><br>
+              Tal vez parezca rápido, pero me sorprendiste y me haces sentir cosas muy lindas. No tienes que responder de inmediato ni sentir presión, solo quería que supieras lo mucho que me gustas ❤️.
+            </em>
+          </p>
+        </div>
+        <button class="nav-btn next" aria-label="Página siguiente">&gt;</button>
+      </div>
+    </div>
+    <!-- Página 2: Mensaje en "código" -->
+    <div class="pagina" id="pagina-2">
+      <div class="hoja">
+        <div class="texto-hoja versiculo-centro">
+          <div class="code-editor">
+            <pre><code class="python">
+<span class="var">ella_es</span> = <span class="string">"única"</span>
+<span class="var">me_hace_feliz</span> = <span class="bool">True</span>
+<span class="var">sus_fotos</span> = <span class="string">"me encantan"</span>
+
+<span class="func">print</span>(<span class="string">"No necesito más, me basta con que seas tú."</span>)
+            </code></pre>
+          </div>
+        </div>
+        <button class="nav-btn prev" aria-label="Página anterior">&lt;</button>
+      </div>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
